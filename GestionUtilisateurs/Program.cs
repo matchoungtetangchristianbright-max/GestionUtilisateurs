@@ -9,19 +9,17 @@ namespace GestionUtilisateurs
     {
         public static void Main(string[] args)
         {
-            // Initialisation des couches (Injection de dépendances manuelle)
             IUserRepository repository = new UserRepository();
             IUserService userService = new UserService(repository);
             UserController controller = new UserController(userService);
-
-            // Variable pour gérer la boucle du menu
+            
             bool continuer = true;
 
             controller.AfficherTutoriel();
 
             while (continuer)
             {
-                // Affichage du menu et lecture de l'option choisie
+                // Affichage du menu
                 Console.WriteLine("\nChoisissez une option (1-5) ou 0 pour voir le tuto :");
                 string choix = Console.ReadLine() ?? "";
 
